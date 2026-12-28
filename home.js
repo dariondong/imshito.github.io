@@ -1,208 +1,174 @@
-/* theez.top 个人主页 — 视差滚动与交互 */
+/* theez.top — light OS-style homepage */
 (function () {
     'use strict';
 
     var root = document.documentElement;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     var navbar = document.getElementById('navbar');
-    var progressBar = document.getElementById('progressBar');
-    var navToggle = document.getElementById('navToggle');
+    var menuToggle = document.getElementById('menuToggle');
     var navLinks = document.getElementById('navLinks');
-    var video = document.getElementById('bgVideo');
-    var loader = document.getElementById('pageLoader');
-    var heroInner = document.querySelector('.hero-inner');
-    var modal = document.getElementById('wechatModal');
+    var modals = Array.prototype.slice.call(document.querySelectorAll('.modal'));
+    var lastFocus = null;
 
-    /* ---------- 载入层 ---------- */
-    var loaderGone = false;
-    function hideLoader() {
-        if (loaderGone || !loader) return;
-        loaderGone = true;
-        loader.classList.add('hidden');
-        if (video && video.play) {
-            var p = video.play();
-            if (p && p.catch) p.catch(function () {});
-        }
+    /* ---------- mobile navigation ---------- */
+    function setMenu(open) {
+        if (!menuToggle || !navLinks) return;
+        navLinks.classList.toggle('open', open);
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
     }
-    setTimeout(hideLoader, 600);
-    window.addEventListener('load', hideLoader);
-
-    /* ---------- 窄屏菜单 ---------- */
-    if (navToggle && navLinks) {
-        navToggle.addEventListener('click', function () {
-            var open = navLinks.classList.toggle('open');
-            navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            setMenu(!navLinks.classList.contains('open'));
         });
-        Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function (a) {
-            a.addEventListener('click', function () {
-                navLinks.classList.remove('open');
-                navToggle.setAttribute('aria-expanded', 'false');
-            });
+        navLinks.addEventListener('click', function (event) {
+            var target = event.target;
+            if (target && target.closest && target.closest('a')) setMenu(false);
         });
+        document.addEventListener('click', function (event) {
+            if (!navLinks.classList.contains('open')) return;
+            if (navLinks.contains(event.target) || menuToggle.contains(event.target)) return;
+            setMenu(false);
+        });
+        var wide = window.matchMedia('(min-width: 861px)');
+        function onWide(event) { if (event.matches) setMenu(false); }
+        if (wide.addEventListener) wide.addEventListener('change', onWide);
+        else if (wide.addListener) wide.addListener(onWide);
     }
 
-    /* ---------- 视差 ---------- */
-    var layers = [];
-    function collect() {
-        layers = Array.prototype.map.call(document.querySelectorAll('[data-depth]'), function (el) {
-            return { el: el, s: parseFloat(el.getAttribute('data-depth')) || 0, top: 0, h: 1 };
-        });
-        layers.forEach(function (it) { it.el.style.transform = ''; });
-        layers.forEach(function (it) {
-            var r = it.el.getBoundingClientRect();
-            it.top = r.top + window.scrollY;
-            it.h = r.height || 1;
-        });
-    }
-
-    var LIMIT = 160;
-
-    function paint() {
-        var y = window.scrollY || window.pageYOffset;
-        var vh = window.innerHeight;
-
-        if (navbar) navbar.classList.toggle('scrolled', y > 40);
-
-        if (progressBar) {
-            var span = document.body.scrollHeight - vh;
-            var ratio = span > 0 ? Math.min(1, Math.max(0, y / span)) : 0;
-            progressBar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-        }
-
-        if (reduce) return;
-
-        for (var i = 0; i < layers.length; i++) {
-            var it = layers[i];
-            var p = (it.top + it.h / 2 - (y + vh / 2)) / vh;
-            var t = -p * it.s * vh;
-            if (t > LIMIT) t = LIMIT;
-            if (t < -LIMIT) t = -LIMIT;
-            it.el.style.transform = 'translate3d(0,' + t.toFixed(1) + 'px,0)';
-        }
-
-        var hp = Math.min(1, Math.max(0, y / vh));
-        if (heroInner) {
-            heroInner.style.transform = 'translate3d(0,' + (hp * 70).toFixed(1) + 'px,0)';
-            heroInner.style.opacity = String(Math.max(0, 1 - hp * 1.15).toFixed(3));
-        }
-        if (video) {
-            video.style.transform = 'scale(' + (1 + hp * 0.08).toFixed(3) + ')';
-        }
-    }
-
+    /* ---------- navbar background ---------- */
     var ticking = false;
-    function onScroll() {
+    function paintNav() {
+        if (navbar) navbar.classList.toggle('is-scrolled', (window.scrollY || window.pageYOffset || 0) > 8);
+        ticking = false;
+    }
+    window.addEventListener('scroll', function () {
         if (ticking) return;
         ticking = true;
-        window.requestAnimationFrame(function () {
-            ticking = false;
-            paint();
-        });
-    }
+        window.requestAnimationFrame(paintNav);
+    }, { passive: true });
+    paintNav();
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', function () {
-        window.requestAnimationFrame(function () {
-            collect();
-            paint();
+    /* ---------- project tabs ---------- */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-panel]'));
+    function selectTab(tab, focus) {
+        if (!tab) return;
+        var name = tab.getAttribute('data-project');
+        tabs.forEach(function (item) {
+            var on = item === tab;
+            item.classList.toggle('is-active', on);
+            item.setAttribute('aria-selected', on ? 'true' : 'false');
+            item.setAttribute('tabindex', on ? '0' : '-1');
+        });
+        panels.forEach(function (panel) {
+            panel.hidden = panel.getAttribute('data-panel') !== name;
+        });
+        if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { selectTab(tab, false); });
+        tab.addEventListener('keydown', function (event) {
+            var next = null;
+            if (event.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+            else if (event.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+            else if (event.key === 'Home') next = tabs[0];
+            else if (event.key === 'End') next = tabs[tabs.length - 1];
+            if (!next) return;
+            event.preventDefault();
+            selectTab(next, true);
         });
     });
 
-    /* ---------- 进场 ---------- */
-    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    /* ---------- scroll reveal ---------- */
+    var revealSelectors = [
+        '.section-title', '.showcase', '.more-projects', '.update-list',
+        '.radio-feature', '.app-row', '.subhead', '.gallery',
+        '.about-text', '.stats-card', '.platforms', '.contact-grid', '.app-grid'
+    ];
+    var reveals = Array.prototype.slice.call(document.querySelectorAll(revealSelectors.join(',')));
+    reveals.forEach(function (element) { element.classList.add('reveal'); });
     if (reveals.length) {
         if ('IntersectionObserver' in window && !reduce) {
-            var io = new IntersectionObserver(function (entries) {
-                entries.forEach(function (e) {
-                    if (e.isIntersecting) {
-                        e.target.classList.add('in');
-                        io.unobserve(e.target);
-                    }
+            var revealObserver = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in');
+                    revealObserver.unobserve(entry.target);
                 });
-            }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
-            reveals.forEach(function (el) { io.observe(el); });
+            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+            reveals.forEach(function (element) { revealObserver.observe(element); });
         } else {
-            reveals.forEach(function (el) { el.classList.add('in'); });
+            reveals.forEach(function (element) { element.classList.add('in'); });
         }
     }
 
-    /* ---------- 导航高亮 ---------- */
-    var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
-    var linkOf = {};
-    if (navLinks) {
-        Array.prototype.forEach.call(navLinks.querySelectorAll('a[href^="#"]'), function (a) {
-            linkOf[a.getAttribute('href').slice(1)] = a;
-        });
+    /* ---------- modals ---------- */
+    function anyModalOpen() {
+        return modals.some(function (modal) { return modal.classList.contains('show'); });
     }
-    if (sections.length && 'IntersectionObserver' in window) {
-        var spy = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var hit = linkOf[e.target.id];
-                if (!hit) return;
-                for (var k in linkOf) {
-                    if (Object.prototype.hasOwnProperty.call(linkOf, k)) linkOf[k].classList.remove('active');
-                }
-                hit.classList.add('active');
-            });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        sections.forEach(function (s) { spy.observe(s); });
-    }
-
-    /* ---------- 打字机 ---------- */
-    var typed = document.querySelector('.typing-text');
-    if (typed) {
-        if (reduce) {
-            typed.textContent = '即将发生';
-        } else {
-            (function () {
-                var text = '即将发生';
-                var i = 0;
-                function step() {
-                    if (i < text.length) {
-                        typed.textContent = text.slice(0, ++i);
-                        setTimeout(step, 160);
-                    }
-                }
-                setTimeout(step, 1100);
-            })();
-        }
-    }
-
-    /* ---------- 微信二维码 ---------- */
-    var lastFocus = null;
-    function openModal() {
+    function openModal(id) {
+        var modal = document.getElementById(id);
         if (!modal) return;
         lastFocus = document.activeElement;
+        modals.forEach(function (item) {
+            item.classList.remove('show');
+            item.setAttribute('aria-hidden', 'true');
+        });
         modal.classList.add('show');
-        var btn = modal.querySelector('.wechat-modal-close');
-        if (btn) btn.focus();
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        var close = modal.querySelector('.modal-close');
+        if (close) close.focus();
     }
-    function closeModal() {
-        if (!modal) return;
-        modal.classList.remove('show');
+    function closeModals() {
+        if (!anyModalOpen()) return;
+        modals.forEach(function (modal) {
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        });
+        document.body.classList.remove('modal-open');
         if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-    Array.prototype.forEach.call(document.querySelectorAll('[data-wechat]'), function (el) {
-        el.addEventListener('click', function (e) {
-            e.preventDefault();
-            openModal();
-        });
-    });
-    if (modal) {
-        modal.addEventListener('click', function (e) {
-            if (e.target === modal) closeModal();
-        });
-        var closeBtn = modal.querySelector('.wechat-modal-close');
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
-        });
+        lastFocus = null;
     }
 
-    /* ---------- 启动 ---------- */
-    collect();
-    paint();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wechat]'), function (button) {
+        button.addEventListener('click', function (event) {
+            event.preventDefault();
+            openModal('wechatModal');
+        });
+    });
+
+    var photoImg = document.getElementById('photoModalImg');
+    var photoCaption = document.getElementById('photoCaption');
+    Array.prototype.forEach.call(document.querySelectorAll('[data-photo]'), function (button) {
+        button.addEventListener('click', function () {
+            var src = button.getAttribute('data-photo');
+            var caption = button.getAttribute('data-caption') || '';
+            if (photoImg) {
+                photoImg.src = src;
+                photoImg.alt = caption;
+            }
+            if (photoCaption) photoCaption.textContent = caption;
+            openModal('photoModal');
+        });
+    });
+
+    modals.forEach(function (modal) {
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) closeModals();
+        });
+        Array.prototype.forEach.call(modal.querySelectorAll('[data-close-modal]'), function (button) {
+            button.addEventListener('click', closeModals);
+        });
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Escape') return;
+        if (anyModalOpen()) closeModals();
+        else setMenu(false);
+    });
+
     if (root) root.classList.add('ready');
 })();
