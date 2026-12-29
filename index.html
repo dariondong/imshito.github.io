@@ -27,7 +27,7 @@
 
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="./assets/devices/aprslocus.webp">
-    <link rel="stylesheet" href="./home.css?v=12">
+    <link rel="stylesheet" href="./home.css?v=13">
 </head>
 <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -141,7 +141,8 @@
                         </a>
                         <div class="work-info">
                             <h3><a href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">HamSky</a></h3>
-                            <p>卫星过境预测与活动雷达</p>
+                            <p>业余无线电卫星活动 Android 客户端，原生 Kotlin + Jetpack Compose。本地计算过境、通知提醒，聚合 AMSAT / SatNOGS / CelesTrak 数据，可选 AI 活动研判。</p>
+                            <span class="work-tags">Kotlin · Jetpack Compose · SGP4</span>
                             <a class="work-link" href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
@@ -151,7 +152,8 @@
                         </a>
                         <div class="work-info">
                             <h3><a href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">APRSLocusBOX</a></h3>
-                            <p>AI Passport 上的 APRS 外接屏</p>
+                            <p>FoloToy AI Passport 上的 APRS 外接屏：ESP32-C3 通过 USB / BLE 接收手机推送，显示下次上报倒计时、附近台站、未读与事件。设备不发射、不联网，射频与 APRS-IS 留在手机里。</p>
+                            <span class="work-tags">ESP32-C3 · BLE · APRS</span>
                             <a class="work-link" href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
@@ -161,31 +163,79 @@
                         </a>
                         <div class="work-info">
                             <h3><a href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">Carbide Shell</a></h3>
-                            <p>手机与桌面上的 SSH agent</p>
+                            <p>跑在手机和桌面上的 SSH agent，能直接连服务器干活。支持定时任务、资源监听、文件上传下载预览和长对话，不只是把命令回显给你。</p>
+                            <span class="work-tags">Flutter · Dart · SSH</span>
                             <a class="work-link" href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
                     </article>
-                    <a class="work work--aprsnet" href="https://github.com/dariondong/APRSNET.CN" target="_blank" rel="noopener">
-                        <img class="work-logo" src="./assets/icons/aprsnet.webp" width="112" height="112" loading="lazy" alt="">
-                        <div class="work-text">
-                            <h3>APRSNET.CN</h3>
-                            <p>APRS 中文资料与工具站</p>
-                            <span>访问 <i aria-hidden="true">↗</i></span>
+                    <article class="work work--railtrail">
+                        <a class="work-media" href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener" aria-label="RailTrail GitHub">
+                            <img src="./assets/projects/railtrail.webp" width="1200" height="960" loading="lazy" alt="RailTrail 中国铁路全景 Android 应用">
+                        </a>
+                        <div class="work-info">
+                            <h3><a href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener">RailTrail</a></h3>
+                            <p>中国铁路全景 Android 客户端：内置离线路网、车站与车次时刻快照，可查看任意时刻的在途列车、车次回放和站到站中转方案。地图由原生 Canvas 绘制，不依赖在线地图 SDK 或 API Key。</p>
+                            <span class="work-tags">Kotlin · Jetpack Compose · 离线地图</span>
+                            <a class="work-link" href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                         </div>
-                    </a>
+                    </article>
                 </div>
 
-                <div class="index">
-                    <div class="index-head">
+                <div class="more">
+                    <div class="more-head">
                         <h3>更多项目</h3>
                         <a href="https://github.com/dariondong?tab=repositories" target="_blank" rel="noopener">全部仓库 <span aria-hidden="true">↗</span></a>
                     </div>
-                    <ul class="index-list">
-                        <li><a class="index-item" href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener"><strong>APRSNETCN-SERVER</strong><span>自建 APRS-IS 服务器</span><i aria-hidden="true">↗</i></a></li>
-                        <li><a class="index-item" href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener"><strong>EZ_WeChatBlog</strong><span>微信公众号 → 博客工具链</span><i aria-hidden="true">↗</i></a></li>
-                        <li><a class="index-item" href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener"><strong>ARS Satellite Tracker</strong><span>实时卫星追踪桌面应用</span><i aria-hidden="true">↗</i></a></li>
-                        <li><a class="index-item" href="https://hamhero.theez.top/" target="_blank" rel="noopener"><strong>Ham_Hero</strong><span>业余无线电小站</span><i aria-hidden="true">↗</i></a></li>
-                    </ul>
+
+                    <div class="more-feature">
+                        <img class="more-feature-icon" src="./assets/icons/aprsnet.webp" width="112" height="112" loading="lazy" alt="">
+                        <div class="more-feature-body">
+                            <h4><a href="https://aprsnet.cn/" target="_blank" rel="noopener">APRSNET.CN</a></h4>
+                            <p>中文 APRS 资料与工具站：从入门、报文、符号到 iGate 和数据规范。还提供 TOCALL 查询、passcode 计算、报文解码和过滤器说明等常用工具。</p>
+                            <span class="more-tags">中文资料 · APRS · 在线工具</span>
+                            <div class="more-links">
+                                <a href="https://aprsnet.cn/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
+                                <a href="https://github.com/dariondong/APRSNET.CN" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="more-grid">
+                        <article class="more-card">
+                            <h4><a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">APRSNETCN-SERVER</a></h4>
+                            <p>APRSNET CN CONNECT 服务端：兼容 APRS-IS 接入，带呼号白名单、实时报文转发和最近 24 小时台站 API。纯 Python 标准库实现，可自建给国内爱好者使用。</p>
+                            <span class="more-tags">Python · APRS-IS · 服务器</span>
+                            <div class="more-links">
+                                <a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="more-card">
+                            <h4><a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">EZ_WeChatBlog</a></h4>
+                            <p>把微信公众号文章转成标准 Markdown / HTML 的 Python 工具链，支持本地 / 图床图片处理、7 套模板、批量转换、Flask API 与浏览器插件。</p>
+                            <span class="more-tags">Python · 微信 · Markdown</span>
+                            <div class="more-links">
+                                <a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="more-card">
+                            <h4><a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">ARS Satellite Tracker</a></h4>
+                            <p>苍穹巡天者（Arcadian Sky Surveyor）：基于 Python + Flask + Three.js + C# 的实时卫星追踪桌面应用。带 3D 地球、SGP4 轨道追踪、禅模式屏保和 Windows 安装包。</p>
+                            <span class="more-tags">Python · Three.js · C#</span>
+                            <div class="more-links">
+                                <a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                <a href="https://gitcode.com/DarionDong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitCode <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                        <article class="more-card">
+                            <h4><a href="https://hamhero.theez.top/" target="_blank" rel="noopener">Ham_Hero</a></h4>
+                            <p>面向业余无线电爱好者的个人主页模板：改 JSON 配置就能更新呼号、设备与电台信息，支持响应式布局、视频背景和 GitHub Pages 一键部署。</p>
+                            <span class="more-tags">HTML · JSON · GitHub Pages</span>
+                            <div class="more-links">
+                                <a href="https://hamhero.theez.top/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
+                                <a href="https://github.com/dariondong/Ham_Hero" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
         </section>
@@ -379,6 +429,6 @@
       ]
     }
     </script>
-    <script src="./home.js?v=12" defer></script>
+    <script src="./home.js?v=13" defer></script>
 </body>
 </html>
