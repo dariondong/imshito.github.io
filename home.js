@@ -58,6 +58,57 @@
         }
     }
 
+    /* ---------- APRSLocus packet telemetry ---------- */
+    var telemetryRoot = document.getElementById('heroTelemetry');
+    var telemetryValue = document.getElementById('telemetryPackets');
+    var telemetryRate = document.getElementById('telemetryRate');
+    if (telemetryRoot && telemetryValue) {
+        function digitsOnly(value) {
+            return String(value == null ? '' : value).replace(/[^0-9]/g, '');
+        }
+        function formatCount(value) {
+            return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        var telemetryPackets = parseInt(digitsOnly(telemetryRoot.getAttribute('data-packets')), 10);
+        var telemetryPerMinute = parseInt(digitsOnly(telemetryRoot.getAttribute('data-rate')), 10);
+        var telemetryBase = Date.parse(telemetryRoot.getAttribute('data-updated') || '');
+        if (!isFinite(telemetryPackets)) telemetryPackets = 0;
+        if (!isFinite(telemetryPerMinute)) telemetryPerMinute = 0;
+        if (!isFinite(telemetryBase)) telemetryBase = Date.now();
+        var telemetryShown = null;
+
+        function telemetryTick() {
+            var now = Date.now();
+            if (now < telemetryBase) telemetryBase = now;
+            var live = telemetryPackets + Math.floor(((now - telemetryBase) / 60000) * telemetryPerMinute);
+            if (live !== telemetryShown) {
+                telemetryValue.textContent = formatCount(live);
+                telemetryShown = live;
+            }
+        }
+
+        var statsUrl = telemetryRoot.getAttribute('data-stats');
+        if (window.fetch && statsUrl) {
+            fetch(statsUrl, { cache: 'no-store' })
+                .then(function (response) { return response.ok ? response.json() : null; })
+                .then(function (data) {
+                    if (!data) return;
+                    if (typeof data.packets === 'number') telemetryPackets = data.packets;
+                    if (typeof data.packetsPerMinute === 'number') {
+                        telemetryPerMinute = data.packetsPerMinute;
+                        if (telemetryRate) telemetryRate.textContent = String(data.packetsPerMinute);
+                    }
+                    var updated = Date.parse(data.updatedIso || '');
+                    if (updated) telemetryBase = updated;
+                    telemetryShown = null;
+                    telemetryTick();
+                })
+                .catch(function () {});
+        }
+        telemetryTick();
+        setInterval(telemetryTick, 1000);
+    }
+
     /* ---------- subtle reveal ---------- */
     var revealNodes = Array.prototype.slice.call(document.querySelectorAll(
         '.section-head, .about-grid, .work-grid, .index, .radio-grid, .photo-grid, .journal-grid, .footer-top, .footer-columns'

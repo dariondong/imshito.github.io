@@ -27,7 +27,7 @@
 
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" as="image" href="./assets/devices/aprslocus.webp">
-    <link rel="stylesheet" href="./home.css?v=10">
+    <link rel="stylesheet" href="./home.css?v=11">
 </head>
 <body>
     <a class="skip" href="#main">跳到正文</a>
@@ -51,6 +51,20 @@
         <section class="hero" id="top">
             <div class="hero-copy">
                 <h1 class="hero-title">Darion<span class="title-dot" aria-hidden="true">.</span></h1>
+                <div class="hero-telemetry" id="heroTelemetry"
+                     data-stats="https://aprslocus.theez.top/stats.json"
+                     data-packets="1014641" data-rate="27"
+                     data-updated="2026-10-26T19:28:00+08:00">
+                    <div class="telemetry-head">
+                        <a class="telemetry-label" href="https://aprslocus.theez.top/" target="_blank" rel="noopener">
+                            <span class="telemetry-mark" aria-hidden="true"></span>
+                            APRSLocus 累计转发报文
+                            <span class="telemetry-arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <span class="telemetry-rate"><span id="telemetryRate">27</span> 条/分钟</span>
+                    </div>
+                    <div class="telemetry-value" id="telemetryPackets">3,485,315</div>
+                </div>
                 <dl class="hero-facts">
                     <div><dt>CALLSIGN</dt><dd>BG7LZQ</dd></div>
                     <div><dt>LICENSE</dt><dd>A 级业余无线电操作员</dd></div>
@@ -365,6 +379,6 @@
       ]
     }
     </script>
-    <script src="./home.js?v=10" defer></script>
+    <script src="./home.js?v=11" defer></script>
 </body>
 </html>
