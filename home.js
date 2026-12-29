@@ -1,197 +1,174 @@
-/* theez.top — 2026-12 */
 (function () {
     'use strict';
 
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var body = document.body;
     var menuBtn = document.getElementById('menuBtn');
     var siteNav = document.getElementById('siteNav');
-    var modals = Array.prototype.slice.call(document.querySelectorAll('.modal'));
-    var lastFocus = null;
+    var utcClock = document.getElementById('utcClock');
+    var statsRoot = document.getElementById('aprslocusStats');
 
-    /* ---------- mobile menu ---------- */
-    function setMenu(open) {
+    function closeMenu() {
         if (!menuBtn || !siteNav) return;
-        siteNav.classList.toggle('open', open);
-        document.body.classList.toggle('menu-open', open);
-        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menuBtn.setAttribute('aria-label', open ? '关闭菜单' : '菜单');
+        body.classList.remove('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
     }
+
+    function openMenu() {
+        if (!menuBtn || !siteNav) return;
+        body.classList.add('menu-open');
+        menuBtn.setAttribute('aria-expanded', 'true');
+    }
+
     if (menuBtn && siteNav) {
-        menuBtn.addEventListener('click', function (event) {
-            event.stopPropagation();
-            setMenu(!siteNav.classList.contains('open'));
+        menuBtn.addEventListener('click', function () {
+            if (body.classList.contains('menu-open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
         });
+
         siteNav.addEventListener('click', function (event) {
-            var target = event.target;
-            if (target && target.closest && target.closest('a')) setMenu(false);
-        });
-        document.addEventListener('click', function (event) {
-            if (!siteNav.classList.contains('open')) return;
-            if (siteNav.contains(event.target) || menuBtn.contains(event.target)) return;
-            setMenu(false);
-        });
-        var wide = window.matchMedia('(min-width: 901px)');
-        function onWide(event) { if (event.matches) setMenu(false); }
-        if (wide.addEventListener) wide.addEventListener('change', onWide);
-        else if (wide.addListener) wide.addListener(onWide);
-    }
-
-    /* ---------- sticky project story ---------- */
-    var storyItems = Array.prototype.slice.call(document.querySelectorAll('.story-item'));
-    var storyPhones = Array.prototype.slice.call(document.querySelectorAll('.story-phone'));
-    function setStory(index) {
-        storyPhones.forEach(function (phone, i) {
-            phone.classList.toggle('is-active', i === index);
+            if (event.target.closest('a')) closeMenu();
         });
     }
-    if (storyItems.length && storyPhones.length) {
-        if ('IntersectionObserver' in window) {
-            var storyObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    setStory(storyItems.indexOf(entry.target));
-                });
-            }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-            storyItems.forEach(function (item) { storyObserver.observe(item); });
-        } else {
-            setStory(0);
-        }
+
+    function tickClock() {
+        if (!utcClock) return;
+        var now = new Date();
+        var text = now.toISOString().slice(11, 19);
+        utcClock.textContent = 'UTC ' + text;
     }
 
-    /* ---------- APRSLocus packet telemetry ---------- */
-    var telemetryRoot = document.getElementById('aprslocusStats');
-    var telemetryValue = document.getElementById('aprsPackets');
-    var telemetryRate = document.getElementById('aprsRate');
-    if (telemetryRoot && telemetryValue) {
-        function digitsOnly(value) {
-            return String(value == null ? '' : value).replace(/[^0-9]/g, '');
-        }
-        function formatCount(value) {
-            return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-        }
-        var telemetryPackets = parseInt(digitsOnly(telemetryRoot.getAttribute('data-packets')), 10);
-        var telemetryPerMinute = parseInt(digitsOnly(telemetryRoot.getAttribute('data-rate')), 10);
-        var telemetryBase = Date.parse(telemetryRoot.getAttribute('data-updated') || '');
-        if (!isFinite(telemetryPackets)) telemetryPackets = 0;
-        if (!isFinite(telemetryPerMinute)) telemetryPerMinute = 0;
-        if (!isFinite(telemetryBase)) telemetryBase = Date.now();
-        var telemetryShown = null;
+    tickClock();
+    window.setInterval(tickClock, 1000);
 
-        function telemetryTick() {
-            var now = Date.now();
-            if (now < telemetryBase) telemetryBase = now;
-            var live = telemetryPackets + Math.floor(((now - telemetryBase) / 60000) * telemetryPerMinute);
-            if (live !== telemetryShown) {
-                telemetryValue.textContent = formatCount(live);
-                telemetryShown = live;
-            }
-        }
-
-        var statsUrl = telemetryRoot.getAttribute('data-stats');
-        if (window.fetch && statsUrl) {
-            fetch(statsUrl, { cache: 'no-store' })
-                .then(function (response) { return response.ok ? response.json() : null; })
-                .then(function (data) {
-                    if (!data) return;
-                    if (typeof data.packets === 'number') telemetryPackets = data.packets;
-                    if (typeof data.packetsPerMinute === 'number') {
-                        telemetryPerMinute = data.packetsPerMinute;
-                        if (telemetryRate) telemetryRate.textContent = String(data.packetsPerMinute);
-                    }
-                    var updated = Date.parse(data.updatedIso || '');
-                    if (updated) telemetryBase = updated;
-                    telemetryShown = null;
-                    telemetryTick();
-                })
-                .catch(function () {});
-        }
-        telemetryTick();
-        setInterval(telemetryTick, 1000);
+    function formatNumber(value) {
+        return Math.max(0, Math.round(value)).toLocaleString('en-US');
     }
 
-    /* ---------- subtle reveal ---------- */
-    var revealNodes = Array.prototype.slice.call(document.querySelectorAll(
-        '.section-head, .about-grid, .work-grid, .index, .radio-grid, .photo-grid, .journal-grid, .footer-top, .footer-columns'
-    ));
-    revealNodes.forEach(function (node) { node.classList.add('reveal'); });
-    if (revealNodes.length) {
-        if ('IntersectionObserver' in window && !reduce) {
-            var revealObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('in');
-                    revealObserver.unobserve(entry.target);
-                });
-            }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-            revealNodes.forEach(function (node) { revealObserver.observe(node); });
-        } else {
-            revealNodes.forEach(function (node) { node.classList.add('in'); });
+    function updateTelemetry(packets, rate, updatedIso) {
+        if (!statsRoot) return;
+        var packetsEl = document.getElementById('aprsPackets');
+        var rateEl = document.getElementById('aprsRate');
+        var updated = Date.parse(updatedIso);
+        var elapsedMinutes = 0;
+
+        if (!isNaN(updated)) {
+            elapsedMinutes = Math.max(0, (Date.now() - updated) / 60000);
         }
+
+        var projected = packets + (elapsedMinutes * rate);
+
+        if (packetsEl) packetsEl.textContent = formatNumber(projected);
+        if (rateEl) rateEl.textContent = String(Math.max(0, Math.round(rate)));
     }
 
-    /* ---------- modals ---------- */
-    function anyModalOpen() {
-        return modals.some(function (modal) { return modal.classList.contains('show'); });
-    }
-    function openModal(id) {
-        var modal = document.getElementById(id);
-        if (!modal) return;
-        lastFocus = document.activeElement;
-        modals.forEach(function (item) {
-            item.classList.remove('show');
-            item.setAttribute('aria-hidden', 'true');
-        });
-        modal.classList.add('show');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        var close = modal.querySelector('.modal-close');
-        if (close) close.focus();
-    }
-    function closeModals() {
-        if (!anyModalOpen()) return;
-        modals.forEach(function (modal) {
-            modal.classList.remove('show');
-            modal.setAttribute('aria-hidden', 'true');
-        });
-        document.body.classList.remove('modal-open');
-        if (lastFocus && lastFocus.focus) lastFocus.focus();
-        lastFocus = null;
+    function readTelemetry() {
+        if (!statsRoot) return;
+
+        var fallbackPackets = Number(statsRoot.getAttribute('data-packets')) || 0;
+        var fallbackRate = Number(statsRoot.getAttribute('data-rate')) || 0;
+        var fallbackUpdated = statsRoot.getAttribute('data-updated') || '';
+
+        updateTelemetry(fallbackPackets, fallbackRate, fallbackUpdated);
+
+        var endpoint = statsRoot.getAttribute('data-stats');
+        if (!endpoint || !window.fetch) return;
+
+        fetch(endpoint, { cache: 'no-store' })
+            .then(function (response) {
+                if (!response.ok) throw new Error('stats request failed');
+                return response.json();
+            })
+            .then(function (data) {
+                var packets = Number(data.packets);
+                var rate = Number(data.packetsPerMinute);
+                var updated = data.updatedIso || fallbackUpdated;
+
+                if (!isFinite(packets) || !isFinite(rate)) return;
+                fallbackPackets = packets;
+                fallbackRate = rate;
+                fallbackUpdated = updated;
+                updateTelemetry(packets, rate, updated);
+            })
+            .catch(function () {
+                /* Keep the static values from the markup. */
+            });
+
+        window.setInterval(function () {
+            updateTelemetry(fallbackPackets, fallbackRate, fallbackUpdated);
+        }, 30000);
     }
 
-    Array.prototype.forEach.call(document.querySelectorAll('[data-wechat]'), function (button) {
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
-            openModal('wechatModal');
-        });
-    });
+    readTelemetry();
 
-    var photoImg = document.getElementById('photoModalImg');
+    var openModal = null;
+    var lastFocused = null;
+    var wechatModal = document.getElementById('wechatModal');
+    var photoModal = document.getElementById('photoModal');
+    var photoModalImg = document.getElementById('photoModalImg');
     var photoCaption = document.getElementById('photoCaption');
-    Array.prototype.forEach.call(document.querySelectorAll('[data-photo]'), function (button) {
+
+    function showModal(modal, trigger) {
+        if (!modal) return;
+        lastFocused = trigger || document.activeElement;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        body.classList.add('modal-open');
+        openModal = modal;
+
+        var closeButton = modal.querySelector('.modal-close');
+        if (closeButton) closeButton.focus();
+    }
+
+    function closeModal() {
+        if (!openModal) return;
+        openModal.classList.remove('is-open');
+        openModal.setAttribute('aria-hidden', 'true');
+        body.classList.remove('modal-open');
+        openModal = null;
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+            lastFocused.focus();
+        }
+    }
+
+    document.querySelectorAll('[data-wechat]').forEach(function (button) {
         button.addEventListener('click', function () {
-            var src = button.getAttribute('data-photo');
-            var caption = button.getAttribute('data-caption') || '';
-            if (photoImg) {
-                photoImg.src = src;
-                photoImg.alt = caption;
-            }
-            if (photoCaption) photoCaption.textContent = caption;
-            openModal('photoModal');
+            showModal(wechatModal, button);
         });
     });
 
-    modals.forEach(function (modal) {
-        modal.addEventListener('click', function (event) {
-            if (event.target === modal) closeModals();
+    document.querySelectorAll('.photo[data-photo]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var source = button.getAttribute('data-photo');
+            if (!photoModal || !photoModalImg) return;
+            photoModalImg.src = source;
+            photoModalImg.alt = button.getAttribute('data-caption') || '';
+            if (photoCaption) {
+                photoCaption.textContent = button.getAttribute('data-caption') || '';
+            }
+            showModal(photoModal, button);
         });
-        Array.prototype.forEach.call(modal.querySelectorAll('[data-close-modal]'), function (button) {
-            button.addEventListener('click', closeModals);
+    });
+
+    [wechatModal, photoModal].forEach(function (modal) {
+        if (!modal) return;
+        modal.querySelectorAll('[data-close-modal]').forEach(function (button) {
+            button.addEventListener('click', closeModal);
+        });
+        modal.addEventListener('click', function (event) {
+            if (event.target === modal) closeModal();
         });
     });
 
     document.addEventListener('keydown', function (event) {
-        if (event.key !== 'Escape') return;
-        if (anyModalOpen()) closeModals();
-        else setMenu(false);
+        if (event.key === 'Escape') {
+            if (openModal) {
+                closeModal();
+            } else {
+                closeMenu();
+            }
+        }
     });
 })();

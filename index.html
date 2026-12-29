@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Darion · BG7LZQ</title>
-    <meta name="description" content="Darion（BG7LZQ）的个人主页：APRS、SSTV、卫星追踪与嵌入式设备。">
+    <meta name="description" content="Darion（BG7LZQ）的个人主页：APRS、SSTV、RailTrail、卫星追踪与嵌入式设备。">
     <meta name="author" content="Darion">
-    <meta name="theme-color" content="#F2EDE3">
+    <meta name="theme-color" content="#E8EEE8">
     <meta name="color-scheme" content="light">
     <link rel="canonical" href="https://www.theez.top/">
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Darion · BG7LZQ">
     <meta property="og:title" content="Darion · BG7LZQ">
-    <meta property="og:description" content="业余无线电 / 移动开发 · APRS、SSTV、卫星与嵌入式设备">
+    <meta property="og:description" content="A 级业余无线电操作员 / 移动开发。APRS、SSTV、RailTrail、卫星和嵌入式设备。">
     <meta property="og:url" content="https://www.theez.top/">
     <meta property="og:image" content="https://www.theez.top/assets/og-cover.jpg">
     <meta property="og:image:width" content="1200">
@@ -22,18 +22,21 @@
     <meta property="og:locale" content="zh_CN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Darion · BG7LZQ">
-    <meta name="twitter:description" content="业余无线电 / 移动开发 · APRS、SSTV、卫星与嵌入式设备">
+    <meta name="twitter:description" content="A 级业余无线电操作员 / 移动开发。APRS、SSTV、RailTrail、卫星和嵌入式设备。">
     <meta name="twitter:image" content="https://www.theez.top/assets/og-cover.jpg">
 
-    <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" as="image" href="./assets/devices/aprslocus.webp">
-    <link rel="stylesheet" href="./home.css?v=13">
+    <link rel="preload" href="./assets/fonts/noto-serif-sc-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/noto-serif-sc-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/fonts/courier-prime-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="./assets/radio/callsign-bg7lzq.jpg">
+    <link rel="stylesheet" href="./home.css?v=20">
 </head>
 <body>
     <a class="skip" href="#main">跳到正文</a>
 
     <header class="site-header" id="siteHeader">
-        <a class="wordmark" href="#top" aria-label="Darion 首页"><span class="wordmark-mark" aria-hidden="true"></span>Darion</a>
+        <a class="brand" href="#top" aria-label="Darion 首页"><span class="brand-mark" aria-hidden="true"></span>Darion</a>
+        <span class="utc" id="utcClock" aria-label="协调世界时">UTC --:--</span>
         <button class="menu-btn" id="menuBtn" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="菜单">
             <span aria-hidden="true"></span><span aria-hidden="true"></span>
         </button>
@@ -50,268 +53,330 @@
     <main id="main">
         <section class="hero" id="top">
             <div class="hero-copy">
-                <h1 class="hero-title">Darion<span class="title-dot" aria-hidden="true">.</span></h1>
-                <dl class="hero-facts">
-                    <div><dt>CALLSIGN</dt><dd>BG7LZQ</dd></div>
-                    <div><dt>LICENSE</dt><dd>A 级业余无线电操作员</dd></div>
-                    <div><dt>QTH</dt><dd>广东高州 · OL51</dd></div>
-                    <div><dt>FOCUS</dt><dd>业余无线电 / 移动开发</dd></div>
-                </dl>
+                <div class="call-stamp" aria-label="呼号 BG7LZQ">BG7LZQ</div>
+                <h1 class="hero-title">Darion</h1>
+                <p class="hero-role">A 级业余无线电操作员 <span aria-hidden="true">/</span> 广东高州</p>
+                <p class="hero-note">写 Flutter、Kotlin 和 Rust，也折腾 ESP32 和自建服务。</p>
                 <div class="hero-actions">
-                    <a class="btn btn-primary" href="#projects">查看项目</a>
-                    <a class="btn btn-secondary" href="https://github.com/dariondong" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="btn" href="#projects">项目日志</a>
+                    <a class="text-link" href="https://github.com/dariondong" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-            <div class="hero-visual">
-                <div class="hero-ring" aria-hidden="true"></div>
-                <div class="hero-disc" aria-hidden="true"></div>
-                <img class="hero-phone" src="./assets/devices/aprslocus.webp" width="988" height="1988" fetchpriority="high" alt="APRSLocus 手机界面">
-            </div>
+            <figure class="hero-qsl">
+                <img src="./assets/radio/callsign-bg7lzq.jpg" width="1400" height="914" alt="BG7LZQ 业余无线电台卡片：QTH 广东高州，CQ Zone 24，ITU Zone 44，网格 OL51">
+            </figure>
         </section>
 
         <section class="section" id="projects">
             <div class="wrap">
                 <div class="section-head">
-                    <h2>项目</h2>
+                    <h2>项目日志</h2>
+                    <a class="section-link" href="https://github.com/dariondong?tab=repositories" target="_blank" rel="noopener">全部仓库 <span aria-hidden="true">↗</span></a>
                 </div>
 
-                <div class="story" id="story">
-                    <div class="story-stage" aria-hidden="true">
-                        <div class="story-disc"></div>
-                        <img class="story-phone is-active" data-story="aprslocus" src="./assets/devices/aprslocus.webp" width="988" height="1988" alt="">
-                        <img class="story-phone" data-story="sstvpoem" src="./assets/devices/sstvpoem.webp" width="988" height="1988" loading="lazy" alt="">
-                    </div>
-                    <div class="story-copy">
-                        <article class="story-item" data-story="aprslocus">
-                            <div class="story-mobile-visual" aria-hidden="true">
-                                <div class="mobile-disc"></div>
-                                <img src="./assets/devices/aprslocus.webp" width="988" height="1988" alt="">
-                            </div>
+                <div class="ledger">
+                    <article class="entry" id="aprslocus">
+                        <div class="entry-rail">
+                            <span class="entry-no">01</span>
+                            <span class="entry-kind">APRS · CLIENT</span>
+                        </div>
+                        <div class="entry-body">
                             <h3><a href="https://aprslocus.theez.top/" target="_blank" rel="noopener">APRSLocus</a></h3>
-                            <p class="story-lead">跨平台 APRS 客户端：看台站、发信标、收发消息。</p>
-                            <div class="story-metrics" id="aprslocusStats"
+                            <p class="entry-desc">跨平台 APRS 客户端：看台站、发信标、收发消息。地图、台站、消息和原始报文都在一个应用里；支持 APRS-IS / APRSNETCN、TNC / 音频 / Icom 链路与 iGate。</p>
+                            <div class="entry-telemetry" id="aprslocusStats"
                                  data-stats="https://aprslocus.theez.top/stats.json"
                                  data-packets="1014641" data-rate="27"
                                  data-updated="2026-10-26T19:28:00+08:00">
-                                <div class="story-metric">
-                                    <span class="story-metric-label">累计转发报文</span>
-                                    <span class="story-metric-value" id="aprsPackets">3,485,315</span>
-                                    <span class="story-metric-rate"><span id="aprsRate">27</span> 条/分钟</span>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-label">累计转发报文</span>
+                                    <span class="telemetry-value" id="aprsPackets">3,511,925</span>
+                                    <span class="telemetry-rate"><span id="aprsRate">27</span> 条/分钟</span>
                                 </div>
-                                <div class="story-metric">
-                                    <span class="story-metric-label">用户数</span>
-                                    <span class="story-metric-value">1,700+</span>
+                                <div class="telemetry-item">
+                                    <span class="telemetry-label">用户数</span>
+                                    <span class="telemetry-value">1,700+</span>
                                 </div>
                             </div>
-                            <ul class="story-features">
-                                <li><span>地图</span><em>高德 / 腾讯 / 百度 / OSM / 离线瓦片</em></li>
-                                <li><span>信标</span><em>APRS 1.0 位置上报，可附带电量、速度、航向</em></li>
-                                <li><span>消息</span><em>单聊 / 群聊、ACK 确认、中文消息</em></li>
-                                <li><span>平台</span><em>Android / iOS / Windows / macOS / Linux / Web</em></li>
-                            </ul>
-                            <div class="story-links">
-                                <a href="https://aprslocus.theez.top/" target="_blank" rel="noopener">官网 <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/dariondong/APRSLocus" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Flutter · Kotlin · APRS-IS</span>
+                                <span class="entry-links">
+                                    <a href="https://aprslocus.theez.top/" target="_blank" rel="noopener">官网 <span aria-hidden="true">↗</span></a>
+                                    <a href="https://github.com/dariondong/APRSLocus" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
                             </div>
-                        </article>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/aprslocus-cover.webp" width="1200" height="675" alt="APRSLocus 界面">
+                        </figure>
+                    </article>
 
-                        <article class="story-item" data-story="sstvpoem">
-                            <div class="story-mobile-visual" aria-hidden="true">
-                                <div class="mobile-disc"></div>
-                                <img src="./assets/devices/sstvpoem.webp" width="988" height="1988" loading="lazy" alt="">
-                            </div>
+                    <article class="entry" id="sstvpoem">
+                        <div class="entry-rail">
+                            <span class="entry-no">02</span>
+                            <span class="entry-kind">SSTV · ANDROID</span>
+                        </div>
+                        <div class="entry-body">
                             <h3><a href="https://github.com/dariondong/SSTVPoem" target="_blank" rel="noopener">SSTVPoem</a></h3>
-                            <p class="story-lead">Android 慢扫描电视接收与编码器：从电台音频逐行还原图像。</p>
-                            <ul class="story-features">
-                                <li><span>接收</span><em>从电台音频还原 SSTV 图像</em></li>
-                                <li><span>编码</span><em>把相册照片编码成标准 SSTV 音频</em></li>
-                                <li><span>内核</span><em>Rust DSP + Jetpack Compose</em></li>
-                            </ul>
-                            <div class="story-links">
-                                <a href="https://github.com/dariondong/SSTVPoem" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            <p class="entry-desc">Android 慢扫描电视接收与编码器：从电台音频逐行还原图像，也能把相册照片编码成标准 SSTV 音频。Rust 做 DSP，界面是 Jetpack Compose。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">SSTV · Rust · Jetpack Compose</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/SSTVPoem" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
                             </div>
-                        </article>
-                    </div>
-                </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/sstvpoem-cover.webp" width="1200" height="675" alt="SSTVPoem 接收界面">
+                        </figure>
+                    </article>
 
-                <div class="work-grid">
-                    <article class="work work--hamsky">
-                        <a class="work-media" href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener" aria-label="HamSky GitHub">
-                            <img src="./assets/projects/hamsky.webp" width="1200" height="675" loading="lazy" alt="HamSky 业余无线电卫星活动雷达">
-                        </a>
-                        <div class="work-info">
-                            <h3><a href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">HamSky</a></h3>
-                            <p>业余无线电卫星活动 Android 客户端，原生 Kotlin + Jetpack Compose。本地计算过境、通知提醒，聚合 AMSAT / SatNOGS / CelesTrak 数据，可选 AI 活动研判。</p>
-                            <span class="work-tags">Kotlin · Jetpack Compose · SGP4</span>
-                            <a class="work-link" href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="entry" id="railtrail">
+                        <div class="entry-rail">
+                            <span class="entry-no">03</span>
+                            <span class="entry-kind">RAIL · ANDROID</span>
                         </div>
-                    </article>
-                    <article class="work work--box">
-                        <a class="work-media" href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener" aria-label="APRSLocusBOX GitHub">
-                            <img src="./assets/projects/aprslocusbox.webp" width="1200" height="675" loading="lazy" alt="FoloToy AI Passport 设备">
-                        </a>
-                        <div class="work-info">
-                            <h3><a href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">APRSLocusBOX</a></h3>
-                            <p>FoloToy AI Passport 上的 APRS 外接屏：ESP32-C3 通过 USB / BLE 接收手机推送，显示下次上报倒计时、附近台站、未读与事件。设备不发射、不联网，射频与 APRS-IS 留在手机里。</p>
-                            <span class="work-tags">ESP32-C3 · BLE · APRS</span>
-                            <a class="work-link" href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-                    <article class="work work--carbide">
-                        <a class="work-media" href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener" aria-label="Carbide Shell GitHub">
-                            <img src="./assets/projects/carbide-shell.webp" width="1200" height="675" loading="lazy" alt="Carbide Shell 碳壳">
-                        </a>
-                        <div class="work-info">
-                            <h3><a href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">Carbide Shell</a></h3>
-                            <p>跑在手机和桌面上的 SSH agent，能直接连服务器干活。支持定时任务、资源监听、文件上传下载预览和长对话，不只是把命令回显给你。</p>
-                            <span class="work-tags">Flutter · Dart · SSH</span>
-                            <a class="work-link" href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                        </div>
-                    </article>
-                    <article class="work work--railtrail">
-                        <a class="work-media" href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener" aria-label="RailTrail GitHub">
-                            <img src="./assets/projects/railtrail.webp" width="1200" height="960" loading="lazy" alt="RailTrail 中国铁路全景 Android 应用">
-                        </a>
-                        <div class="work-info">
+                        <div class="entry-body">
                             <h3><a href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener">RailTrail</a></h3>
-                            <p>中国铁路全景 Android 客户端：内置离线路网、车站与车次时刻快照，可查看任意时刻的在途列车、车次回放和站到站中转方案。地图由原生 Canvas 绘制，不依赖在线地图 SDK 或 API Key。</p>
-                            <span class="work-tags">Kotlin · Jetpack Compose · 离线地图</span>
-                            <a class="work-link" href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                            <p class="entry-desc">中国铁路全景 Android 客户端：内置离线路网、车站与车次时刻快照，可以查看任意时刻的在途列车、回放车次和查询站到站中转方案。地图由原生 Canvas 绘制，不依赖在线地图 SDK 或 API Key。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Kotlin · Jetpack Compose · 离线地图</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/RailTrail" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/railtrail.webp" width="1200" height="960" alt="RailTrail 中国铁路全景 Android 应用">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="hamsky">
+                        <div class="entry-rail">
+                            <span class="entry-no">04</span>
+                            <span class="entry-kind">SAT · ANDROID</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">HamSky</a></h3>
+                            <p class="entry-desc">业余无线电卫星活动 Android 客户端：本地计算过境、推送通知，聚合 AMSAT / SatNOGS / CelesTrak 的卫星与活动数据，还支持可选的 AI 活动研判和桌面时钟模式。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Kotlin · Jetpack Compose · SGP4</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/HamSky" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/hamsky.webp" width="1200" height="675" alt="HamSky 卫星活动雷达">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="aprslocusbox">
+                        <div class="entry-rail">
+                            <span class="entry-no">05</span>
+                            <span class="entry-kind">ESP32 · SCREEN</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">APRSLocusBOX</a></h3>
+                            <p class="entry-desc">FoloToy AI Passport（ESP32-C3）上的 APRS 外接屏：通过 USB / BLE 接收手机推送，显示下次上报倒计时、附近台站、未读消息与事件。设备端不发射、不联网，射频与 APRS-IS 仍留在手机里。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">ESP32-C3 · BLE · APRS</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/APRSLocusBOX_Aipassport" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/aprslocusbox.webp" width="1200" height="675" alt="FoloToy AI Passport APRS 外接屏">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="carbide-shell">
+                        <div class="entry-rail">
+                            <span class="entry-no">06</span>
+                            <span class="entry-kind">SSH · AGENT</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">Carbide Shell</a></h3>
+                            <p class="entry-desc">跑在手机和桌面上的 SSH agent，能直接连服务器干活。支持定时任务、资源监听、文件上传下载预览和长对话，不只是把命令回显给你。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Flutter · Dart · SSH</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/carbide-shell" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/carbide-shell.webp" width="1200" height="675" alt="Carbide Shell 碳壳">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="aprsnet">
+                        <div class="entry-rail">
+                            <span class="entry-no">07</span>
+                            <span class="entry-kind">APRS · SITE</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://aprsnet.cn/" target="_blank" rel="noopener">APRSNET.CN</a></h3>
+                            <p class="entry-desc">中文 APRS 资料与工具站：从入门、报文、符号到 iGate 和数据规范。还提供 TOCALL 查询、passcode 计算、报文解码和过滤器说明等常用工具。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">APRS · 中文资料 · 在线工具</span>
+                                <span class="entry-links">
+                                    <a href="https://aprsnet.cn/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
+                                    <a href="https://github.com/dariondong/APRSNET.CN" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <figure class="entry-print entry-print--logo">
+                            <img src="./assets/icons/aprsnet.webp" width="256" height="256" alt="APRSNET.CN">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="aprsnetcn-server">
+                        <div class="entry-rail">
+                            <span class="entry-no">08</span>
+                            <span class="entry-kind">APRS · SERVER</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">APRSNETCN-SERVER</a></h3>
+                            <p class="entry-desc">APRSNET CN CONNECT 服务端：兼容 APRS-IS 接入，带呼号白名单、实时报文转发和最近 24 小时台站 API。纯 Python 标准库实现，可自建给国内爱好者使用。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Python · APRS-IS · 服务器</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="entry-print entry-print--stamp" aria-hidden="true">
+                            <span class="stamp-abbr">NET</span>
+                            <span class="stamp-sub">APRSNET CN<br>SERVER</span>
                         </div>
                     </article>
-                </div>
 
-                <div class="more">
-                    <div class="more-head">
-                        <h3>更多项目</h3>
-                        <a href="https://github.com/dariondong?tab=repositories" target="_blank" rel="noopener">全部仓库 <span aria-hidden="true">↗</span></a>
-                    </div>
-
-                    <div class="more-feature">
-                        <img class="more-feature-icon" src="./assets/icons/aprsnet.webp" width="112" height="112" loading="lazy" alt="">
-                        <div class="more-feature-body">
-                            <h4><a href="https://aprsnet.cn/" target="_blank" rel="noopener">APRSNET.CN</a></h4>
-                            <p>中文 APRS 资料与工具站：从入门、报文、符号到 iGate 和数据规范。还提供 TOCALL 查询、passcode 计算、报文解码和过滤器说明等常用工具。</p>
-                            <span class="more-tags">中文资料 · APRS · 在线工具</span>
-                            <div class="more-links">
-                                <a href="https://aprsnet.cn/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/dariondong/APRSNET.CN" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="entry" id="ez-wechatblog">
+                        <div class="entry-rail">
+                            <span class="entry-no">09</span>
+                            <span class="entry-kind">WECHAT · TOOL</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">EZ_WeChatBlog</a></h3>
+                            <p class="entry-desc">把微信公众号文章转成标准 Markdown / HTML 的 Python 工具链，支持本地 / 图床图片处理、7 套模板、批量转换、Flask API 与浏览器插件。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Python · 微信 · Markdown</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
                             </div>
                         </div>
-                    </div>
+                        <div class="entry-print entry-print--stamp" aria-hidden="true">
+                            <span class="stamp-abbr">EZ</span>
+                            <span class="stamp-sub">WECHAT<br>BLOG</span>
+                        </div>
+                    </article>
 
-                    <div class="more-grid">
-                        <article class="more-card">
-                            <h4><a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">APRSNETCN-SERVER</a></h4>
-                            <p>APRSNET CN CONNECT 服务端：兼容 APRS-IS 接入，带呼号白名单、实时报文转发和最近 24 小时台站 API。纯 Python 标准库实现，可自建给国内爱好者使用。</p>
-                            <span class="more-tags">Python · APRS-IS · 服务器</span>
-                            <div class="more-links">
-                                <a href="https://github.com/dariondong/APRSNETCN-SERVER" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                    <article class="entry" id="ars-satellite-tracker">
+                        <div class="entry-rail">
+                            <span class="entry-no">10</span>
+                            <span class="entry-kind">SAT · DESKTOP</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">ARS Satellite Tracker</a></h3>
+                            <p class="entry-desc">苍穹巡天者（Arcadian Sky Surveyor）：基于 Python + Flask + Three.js + C# 的实时卫星追踪桌面应用。带 3D 地球、SGP4 轨道追踪、禅模式屏保和 Windows 安装包。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">Python · Three.js · C#</span>
+                                <span class="entry-links">
+                                    <a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                    <a href="https://gitcode.com/DarionDong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitCode <span aria-hidden="true">↗</span></a>
+                                </span>
                             </div>
-                        </article>
-                        <article class="more-card">
-                            <h4><a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">EZ_WeChatBlog</a></h4>
-                            <p>把微信公众号文章转成标准 Markdown / HTML 的 Python 工具链，支持本地 / 图床图片处理、7 套模板、批量转换、Flask API 与浏览器插件。</p>
-                            <span class="more-tags">Python · 微信 · Markdown</span>
-                            <div class="more-links">
-                                <a href="https://github.com/dariondong/EZ_WeChatBlog" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                        <figure class="entry-print entry-print--logo">
+                            <img src="./assets/projects/ars-satellite.webp" width="480" height="480" alt="ARS 苍穹巡天者卫星追踪系统">
+                        </figure>
+                    </article>
+
+                    <article class="entry" id="ham-hero">
+                        <div class="entry-rail">
+                            <span class="entry-no">11</span>
+                            <span class="entry-kind">HAM · TEMPLATE</span>
+                        </div>
+                        <div class="entry-body">
+                            <h3><a href="https://hamhero.theez.top/" target="_blank" rel="noopener">Ham_Hero</a></h3>
+                            <p class="entry-desc">面向业余无线电爱好者的个人主页模板：改 JSON 配置就能更新呼号、设备与电台信息，支持响应式布局、视频背景和 GitHub Pages 一键部署。</p>
+                            <div class="entry-meta">
+                                <span class="entry-tags">HTML · JSON · GitHub Pages</span>
+                                <span class="entry-links">
+                                    <a href="https://hamhero.theez.top/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
+                                    <a href="https://github.com/dariondong/Ham_Hero" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                                </span>
                             </div>
-                        </article>
-                        <article class="more-card">
-                            <h4><a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">ARS Satellite Tracker</a></h4>
-                            <p>苍穹巡天者（Arcadian Sky Surveyor）：基于 Python + Flask + Three.js + C# 的实时卫星追踪桌面应用。带 3D 地球、SGP4 轨道追踪、禅模式屏保和 Windows 安装包。</p>
-                            <span class="more-tags">Python · Three.js · C#</span>
-                            <div class="more-links">
-                                <a href="https://github.com/dariondong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                                <a href="https://gitcode.com/DarionDong/ARS_Satellite_Tracker" target="_blank" rel="noopener">GitCode <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-                        <article class="more-card">
-                            <h4><a href="https://hamhero.theez.top/" target="_blank" rel="noopener">Ham_Hero</a></h4>
-                            <p>面向业余无线电爱好者的个人主页模板：改 JSON 配置就能更新呼号、设备与电台信息，支持响应式布局、视频背景和 GitHub Pages 一键部署。</p>
-                            <span class="more-tags">HTML · JSON · GitHub Pages</span>
-                            <div class="more-links">
-                                <a href="https://hamhero.theez.top/" target="_blank" rel="noopener">访问网站 <span aria-hidden="true">↗</span></a>
-                                <a href="https://github.com/dariondong/Ham_Hero" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </article>
-                    </div>
+                        </div>
+                        <figure class="entry-print">
+                            <img src="./assets/projects/hamhero.webp" width="1200" height="750" alt="Ham_Hero 主页模板演示">
+                        </figure>
+                    </article>
                 </div>
             </div>
         </section>
 
-        <section class="section section-navy" id="radio">
+        <section class="section" id="radio">
             <div class="wrap">
                 <div class="section-head">
                     <h2>电台</h2>
                 </div>
-                <div class="radio-grid">
-                    <figure class="qsl-card">
-                        <img src="./assets/radio/callsign-bg7lzq.jpg" width="1400" height="914" loading="lazy" alt="BG7LZQ 业余无线电台卡片：QTH 广东高州，CQ Zone 24，ITU Zone 44，网格 OL51">
-                    </figure>
-                    <div class="radio-copy">
-                        <h3 class="radio-callsign">BG7LZQ</h3>
-                        <p class="radio-role">A 级业余无线电操作员 · 广东高州</p>
-                        <dl class="radio-specs">
+                <div class="radio-layout">
+                    <div class="radio-info">
+                        <p class="radio-lead">A 级业余无线电操作员，呼号 BG7LZQ，<span class="nowrap">QTH 广东高州</span>。</p>
+                        <dl class="station-facts">
+                            <div><dt>CALLSIGN</dt><dd>BG7LZQ</dd></div>
+                            <div><dt>LICENSE</dt><dd>A 级业余无线电操作员</dd></div>
                             <div><dt>QTH</dt><dd>广东高州 · Maoming, Guangdong</dd></div>
                             <div><dt>GRID</dt><dd>OL51</dd></div>
-                            <div><dt>ZONES</dt><dd>CQ 24 / ITU 44</dd></div>
+                            <div><dt>CQ / ITU</dt><dd>24 / 44</dd></div>
                             <div><dt>BANDS</dt><dd>UV / 短波</dd></div>
                         </dl>
-                        <div class="radio-links">
+                        <div class="station-links">
                             <a href="./ham/">我的电台 <span aria-hidden="true">↗</span></a>
                             <a href="./ham/log.html">通联日志</a>
                             <a href="https://www.qrz.com/db/BG7LZQ" target="_blank" rel="noopener">QRZ <span aria-hidden="true">↗</span></a>
                         </div>
                     </div>
-                </div>
-
-                <div class="photo-head">
-                    <h3>电台日志</h3>
-                </div>
-                <div class="photo-grid">
-                    <button class="photo" type="button" data-photo="./assets/radio/portable-radio.webp" data-caption="山巅架台 · 14.270 MHz USB">
-                        <img src="./assets/radio/portable-radio.webp" width="900" height="900" loading="lazy" alt="山巅架台，手持电台屏幕显示 14.270 MHz USB">
-                        <span class="photo-cap"><strong>山巅架台</strong><em>14.270 MHz USB</em></span>
-                    </button>
-                    <button class="photo" type="button" data-photo="./assets/radio/yagi-antenna.webp" data-caption="楼顶八木天线">
-                        <img src="./assets/radio/yagi-antenna.webp" width="900" height="900" loading="lazy" alt="楼顶架设的八木天线与手持电台">
-                        <span class="photo-cap"><strong>楼顶八木天线</strong><em>VHF / UHF</em></span>
-                    </button>
-                    <button class="photo" type="button" data-photo="./assets/radio/aprs-tft.webp" data-caption="APRS 终端 · 1.8 寸彩屏">
-                        <img src="./assets/radio/aprs-tft.webp" width="900" height="900" loading="lazy" alt="APRS 终端在 1.8 寸彩屏上显示附近台站信息">
-                        <span class="photo-cap"><strong>APRS 终端</strong><em>1.8 寸彩屏</em></span>
-                    </button>
-                    <button class="photo" type="button" data-photo="./assets/radio/field-station.webp" data-caption="户外设台 · 周末通联">
-                        <img src="./assets/radio/field-station.webp" width="900" height="900" loading="lazy" alt="户外设台：桌面上的电台、手机、相机和小风扇">
-                        <span class="photo-cap"><strong>户外设台</strong><em>周末通联</em></span>
-                    </button>
+                    <div class="radio-photos">
+                        <button class="photo" type="button" data-photo="./assets/radio/portable-radio.webp" data-caption="山巅架台 · 14.270 MHz USB">
+                            <img src="./assets/radio/portable-radio.webp" width="900" height="900" alt="山巅架台，手持电台屏幕显示 14.270 MHz USB">
+                            <span class="photo-cap"><strong>山巅架台</strong><em>14.270 MHz USB</em></span>
+                        </button>
+                        <button class="photo" type="button" data-photo="./assets/radio/yagi-antenna.webp" data-caption="楼顶八木天线">
+                            <img src="./assets/radio/yagi-antenna.webp" width="900" height="900" alt="楼顶架设的八木天线与手持电台">
+                            <span class="photo-cap"><strong>楼顶八木天线</strong><em>VHF / UHF</em></span>
+                        </button>
+                        <button class="photo" type="button" data-photo="./assets/radio/aprs-tft.webp" data-caption="APRS 终端 · 1.8 寸彩屏">
+                            <img src="./assets/radio/aprs-tft.webp" width="900" height="900" alt="APRS 终端在 1.8 寸彩屏上显示附近台站信息">
+                            <span class="photo-cap"><strong>APRS 终端</strong><em>1.8 寸彩屏</em></span>
+                        </button>
+                        <button class="photo" type="button" data-photo="./assets/radio/field-station.webp" data-caption="户外设台 · 周末通联">
+                            <img src="./assets/radio/field-station.webp" width="900" height="900" alt="户外设台：桌面上的电台、手机、相机和小风扇">
+                            <span class="photo-cap"><strong>户外设台</strong><em>周末通联</em></span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section class="section" id="about">
-            <div class="wrap about-grid">
+            <div class="wrap about-layout">
                 <div class="about-head">
                     <h2>关于</h2>
                 </div>
                 <div class="about-body">
-                    <p class="about-lead">我是 Darion（BG7LZQ），<br>A 级业余无线电操作员，<span class="nowrap">坐标广东高州。</span></p>
+                    <p class="about-lead">我是 Darion（BG7LZQ），A 级业余无线电操作员，坐标广东高州。</p>
                     <p>喜欢把电波里的 APRS 报文、SSTV 图像和卫星过境，做成在手机、桌面和掌上设备里都顺手的小工具。</p>
                     <p>5+ 年开发经验，主要写 Flutter / Kotlin / Rust，也折腾 ESP32 和自建服务。</p>
-                    <dl class="about-specs">
-                        <div><dt>呼号</dt><dd>BG7LZQ</dd></div>
-                        <div><dt>级别</dt><dd>A 级业余无线电操作员</dd></div>
-                        <div><dt>QTH</dt><dd>广东高州 · OL51</dd></div>
-                        <div><dt>频段</dt><dd>UV / 短波</dd></div>
-                        <div><dt>技术栈</dt><dd>Flutter · Kotlin · Rust · ESP32</dd></div>
-                        <div><dt>经验</dt><dd>5+ 年</dd></div>
-                    </dl>
+                    <p class="signature">73，Darion</p>
                 </div>
             </div>
         </section>
 
-        <section class="section section-cream-2" id="journal">
+        <section class="section" id="journal">
             <div class="wrap">
                 <div class="section-head">
                     <h2>动态</h2>
@@ -360,38 +425,41 @@
 
     <footer class="site-footer" id="contact">
         <div class="wrap">
-            <div class="footer-top">
-                <h2>联系</h2>
+            <div class="postcard">
+                <div class="postcard-head">
+                    <h2>联系</h2>
+                    <div class="postcard-stamp" aria-hidden="true"><span>73</span><small>BG7LZQ</small></div>
+                </div>
                 <a class="footer-email" href="mailto:imshito@imshito.eu.org">imshito@imshito.eu.org</a>
-            </div>
-            <div class="footer-columns">
-                <div class="footer-col">
-                    <h3>消息</h3>
-                    <button type="button" data-wechat>微信公众号 THEEZ <span aria-hidden="true">↗</span></button>
-                    <span class="footer-text">QQ 3421016150</span>
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <h3>消息</h3>
+                        <button type="button" data-wechat>微信公众号 THEEZ <span aria-hidden="true">↗</span></button>
+                        <span class="footer-text">QQ 3421016150</span>
+                    </div>
+                    <div class="footer-col">
+                        <h3>别处</h3>
+                        <a href="https://github.com/dariondong" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://gitcode.com/DarionDong" target="_blank" rel="noopener">GitCode <span aria-hidden="true">↗</span></a>
+                        <a href="https://gitee.com/dariondong" target="_blank" rel="noopener">Gitee <span aria-hidden="true">↗</span></a>
+                        <a href="https://space.bilibili.com/1799847757" target="_blank" rel="noopener">哔哩哔哩 <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="footer-col">
+                        <h3>小站</h3>
+                        <a href="./Ham-Exam/">Ham-Exam <span aria-hidden="true">↗</span></a>
+                        <span class="footer-text">业余无线电 A 类考试</span>
+                        <a href="./ct/">计时器 <span aria-hidden="true">↗</span></a>
+                        <span class="footer-text">在线计时工具</span>
+                        <a href="./sj/">摇号 2.0Plus <span aria-hidden="true">↗</span></a>
+                        <span class="footer-text">抽号 / 摇号小工具</span>
+                        <a href="./sl/">英语沙龙 <span aria-hidden="true">↗</span></a>
+                        <span class="footer-text">英语沙龙协会 · 高州二中</span>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h3>别处</h3>
-                    <a href="https://github.com/dariondong" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-                    <a href="https://gitcode.com/DarionDong" target="_blank" rel="noopener">GitCode <span aria-hidden="true">↗</span></a>
-                    <a href="https://gitee.com/dariondong" target="_blank" rel="noopener">Gitee <span aria-hidden="true">↗</span></a>
-                    <a href="https://space.bilibili.com/1799847757" target="_blank" rel="noopener">哔哩哔哩 <span aria-hidden="true">↗</span></a>
+                <div class="footer-bottom">
+                    <span>Darion · BG7LZQ</span>
+                    <span>© 2026 theez.top</span>
                 </div>
-                <div class="footer-col">
-                    <h3>小站</h3>
-                    <a href="./Ham-Exam/">Ham-Exam <span aria-hidden="true">↗</span></a>
-                    <span class="footer-text">业余无线电 A 类考试</span>
-                    <a href="./ct/">计时器 <span aria-hidden="true">↗</span></a>
-                    <span class="footer-text">在线计时工具</span>
-                    <a href="./sj/">摇号 2.0Plus <span aria-hidden="true">↗</span></a>
-                    <span class="footer-text">抽号 / 摇号小工具</span>
-                    <a href="./sl/">英语沙龙 <span aria-hidden="true">↗</span></a>
-                    <span class="footer-text">英语沙龙协会 · 高州二中</span>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>Darion · BG7LZQ</span>
-                <span>© 2026 theez.top</span>
             </div>
         </div>
     </footer>
@@ -429,6 +497,6 @@
       ]
     }
     </script>
-    <script src="./home.js?v=13" defer></script>
+    <script src="./home.js?v=20" defer></script>
 </body>
 </html>
