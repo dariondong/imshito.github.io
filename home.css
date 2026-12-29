@@ -37,7 +37,7 @@
 
 /* ---------- tokens ---------- */
 :root {
-    --paper: #e8eee8;
+    --paper: #eef1ed;
     --sheet: #fbf8ef;
     --ink: #13252c;
     --ink-soft: #394b52;
@@ -48,8 +48,6 @@
     --orange: #f26b21;
     --line: rgba(19, 37, 44, .15);
     --line-strong: rgba(19, 37, 44, .32);
-    --grid: rgba(39, 91, 107, .105);
-    --grid-major: rgba(39, 91, 107, .165);
     --font-serif: "Noto Serif SC", "Songti SC", "SimSun", serif;
     --font-mono: "Courier Prime", "Courier New", monospace;
     --max: 1240px;
@@ -79,12 +77,6 @@ body {
     font-size: 16px;
     line-height: 1.75;
     background-color: var(--paper);
-    background-image:
-        linear-gradient(var(--grid-major) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-        linear-gradient(var(--grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
 }
@@ -381,7 +373,7 @@ button {
     gap: 1.5rem;
     padding-top: 18px;
     margin-bottom: 28px;
-    border-top: 3px double var(--line-strong);
+    border-top: 1px solid var(--line-strong);
 }
 
 .section-head h2,
@@ -756,7 +748,7 @@ button {
 
 .about-head {
     padding-top: 18px;
-    border-top: 3px double var(--line-strong);
+    border-top: 1px solid var(--line-strong);
 }
 
 .about-body {
@@ -862,16 +854,6 @@ button {
     background: var(--sheet);
     border: 1px solid var(--line-strong);
     box-shadow: 0 22px 40px rgba(20, 36, 43, .10);
-}
-
-.postcard::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 9px;
-    background: repeating-linear-gradient(135deg, var(--red) 0 9px, transparent 9px 18px, var(--blue) 18px 27px, transparent 27px 36px);
 }
 
 .postcard-head {
@@ -1137,12 +1119,6 @@ button {
         padding: 22px var(--gutter) 40px;
         overflow-y: auto;
         background-color: var(--paper);
-        background-image:
-            linear-gradient(var(--grid-major) 1px, transparent 1px),
-            linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-            linear-gradient(var(--grid) 1px, transparent 1px),
-            linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-        background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
         border-top: 1px solid var(--line);
         opacity: 0;
         visibility: hidden;
@@ -1256,10 +1232,6 @@ button {
 }
 
 @media (max-width: 620px) {
-    body {
-        background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
-    }
-
     .site-header {
         padding-right: var(--gutter);
         padding-left: var(--gutter);
