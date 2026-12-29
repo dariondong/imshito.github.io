@@ -59,9 +59,9 @@
     }
 
     /* ---------- APRSLocus packet telemetry ---------- */
-    var telemetryRoot = document.getElementById('heroTelemetry');
-    var telemetryValue = document.getElementById('telemetryPackets');
-    var telemetryRate = document.getElementById('telemetryRate');
+    var telemetryRoot = document.getElementById('aprslocusStats');
+    var telemetryValue = document.getElementById('aprsPackets');
+    var telemetryRate = document.getElementById('aprsRate');
     if (telemetryRoot && telemetryValue) {
         function digitsOnly(value) {
             return String(value == null ? '' : value).replace(/[^0-9]/g, '');

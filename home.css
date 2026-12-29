@@ -215,66 +215,12 @@ button:focus-visible {
     letter-spacing: -0.055em;
 }
 .title-dot { color: var(--orange); }
-.hero-telemetry {
-    max-width: 760px;
-    margin-top: 2.1rem;
-    padding-top: 14px;
-    border-top: 1px solid var(--line-strong);
-}
-.telemetry-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 20px;
-}
-.telemetry-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.04em;
-    transition: color 0.2s var(--ease);
-}
-.telemetry-label:hover { color: var(--navy); }
-.telemetry-mark {
-    width: 8px;
-    height: 8px;
-    flex: none;
-    background: var(--orange);
-}
-.telemetry-arrow {
-    font-size: 12px;
-    font-weight: 500;
-}
-.telemetry-rate {
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 1.4;
-    white-space: nowrap;
-}
-#telemetryRate { color: var(--navy); font-weight: 700; }
-.telemetry-value {
-    margin-top: 9px;
-    color: var(--navy);
-    font-size: clamp(3rem, 8vw, 6.5rem);
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum" 1;
-    white-space: nowrap;
-}
 .hero-facts {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 24px;
-    max-width: 760px;
-    margin-top: 1.8rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+    max-width: 620px;
+    margin-top: 2.6rem;
 }
 .hero-facts div {
     padding-top: 10px;
@@ -299,7 +245,7 @@ button:focus-visible {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 1.9rem;
+    margin-top: 2.2rem;
 }
 .hero-visual {
     position: relative;
@@ -435,6 +381,42 @@ button:focus-visible {
     font-size: 1.08rem;
     line-height: 1.7;
 }
+.story-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 32px;
+    margin: 1.2rem 0 1.8rem;
+}
+.story-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-strong);
+}
+.story-metric-label {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+}
+.story-metric-value {
+    color: var(--navy);
+    font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.story-metric-rate {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+#aprsRate { color: var(--navy); font-weight: 700; }
 .story-features { border-top: 1px solid var(--line); }
 .story-features li {
     display: grid;
@@ -1018,7 +1000,6 @@ body.modal-open { overflow: hidden; }
 .hero-copy > *:nth-child(1) { animation-delay: 0.05s; }
 .hero-copy > *:nth-child(2) { animation-delay: 0.14s; }
 .hero-copy > *:nth-child(3) { animation-delay: 0.23s; }
-.hero-copy > *:nth-child(4) { animation-delay: 0.32s; }
 .hero-disc,
 .hero-ring { animation: fadeIn 1.2s var(--ease) 0.1s both; }
 
@@ -1141,10 +1122,6 @@ body.modal-open { overflow: hidden; }
     .index { grid-template-columns: 1fr; gap: 20px; }
 }
 
-@media (max-width: 1180px) {
-    .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (max-width: 760px) {
     .work-grid { grid-template-columns: 1fr; gap: 28px; }
     .work--hamsky,
@@ -1171,7 +1148,7 @@ body.modal-open { overflow: hidden; }
 
 @media (max-width: 560px) {
     .hero-title { font-size: clamp(4rem, 18vw, 6.5rem); }
-    .hero-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+    .hero-facts { grid-template-columns: 1fr; gap: 12px; }
     .hero-copy { padding-top: 48px; padding-bottom: 40px; }
     .hero-visual { min-height: 460px; }
     .section { padding: 64px 0; }
@@ -1181,6 +1158,7 @@ body.modal-open { overflow: hidden; }
     .story-item { padding: 32px 0; }
     .story-item h3 { font-size: 2rem; }
     .story-lead { font-size: 1rem; }
+    .story-metrics { gap: 12px 20px; margin-top: 1rem; margin-bottom: 1.4rem; }
     .story-features li {
         grid-template-columns: 1fr;
         gap: 4px;
@@ -1214,7 +1192,7 @@ body.modal-open { overflow: hidden; }
 }
 
 @media (max-width: 380px) {
-    .hero-facts { grid-template-columns: 1fr; }
+    .story-metrics { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
